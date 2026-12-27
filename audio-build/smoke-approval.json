@@ -1,0 +1,23 @@
+{
+  "build": "wt080-audio-v1",
+  "manifest_sha256": "b65d127d381f2143ef9bda82ecba615a0b5c2eb16716048058fda29c57e51fed",
+  "builder_sha256": "1b7a4e58976be1f607aec4b73ecf36acc7017409db8699d6c3641e9b99046124",
+  "reports": [
+    {
+      "job": "de-smoke",
+      "commit": "28a39496d460a4ac95853dc9e053906a170398d1",
+      "report_sha256": "fbc103a729d2fbbd4b8f71f6b6ccfbd74aa240d5999c778785401faa01dc0cf2",
+      "technical_complete": 10,
+      "generator_exit": 0,
+      "task_sha256": "4afcd6e149487600bb28466f29a41381fc343803d5b5e8b909779205498407d5"
+    },
+    {
+      "job": "ru-smoke",
+      "commit": "1701d3fa54a0a6baca13fe508363a5ead9526307",
+      "report_sha256": "da7b84d40ff6c607dd3fb6c7dbcde541ef1d1784e703c90f0cecb0ac5c2585a0",
+      "technical_complete": 10,
+      "generator_exit": 0,
+      "task_sha256": "cc78dd0098fa2ee809e6cc5a45e1d2a0fa17aae2825e8ad5cfe77ab8e1511d59"
+    }
+  ]
+}
