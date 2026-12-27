@@ -1,0 +1,6 @@
+{
+  "build": "wt080-audio-v1",
+  "phase": "smoke",
+  "manifest_sha256": "b65d127d381f2143ef9bda82ecba615a0b5c2eb16716048058fda29c57e51fed",
+  "builder_sha256": "1b7a4e58976be1f607aec4b73ecf36acc7017409db8699d6c3641e9b99046124"
+}
