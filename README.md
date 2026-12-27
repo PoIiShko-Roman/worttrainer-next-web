@@ -1,2 +1,2 @@
-# worttrainer-next-web
-WortTrainer Next A1–A2 — published static build
+# WortTrainer Next
+Static compiled browser application, version 0.2.0. Private source repository is separate. No personal training data or server credentials are published. The dictionary portion incorporates edited dictionary reference data from WikDict (Karl Bartel), Wiktionary contributors via DBnary under CC BY-SA 4.0. See credits.html. No textbook pages, Goethe lists, exercises, project documentation, private progress, or source maps are included.
