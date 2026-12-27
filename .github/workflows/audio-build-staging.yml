@@ -1,0 +1,93 @@
+name: WortTrainer audio asset staging
+on:
+  push:
+    branches: ['audio-build-wt080']
+    paths: ['audio-build/run-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: worttrainer-audio-staging
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.repository == 'PoIiShko-Roman/worttrainer-next-web' && github.ref == 'refs/heads/audio-build-wt080'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "matrix=$(python3 audio-build/plan.py matrix)" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 1
+      - name: Restore pinned build-only runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -c 'import sys; assert sys.version_info[:2] == (3,12), sys.version'
+          # Standard Ubuntu ephemeral build runner; no user-machine installs.
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -hide_banner -encoders > "$RUNNER_TEMP/ffmpeg-encoders.txt" 2>/dev/null
+          grep -q libopus "$RUNNER_TEMP/ffmpeg-encoders.txt"
+          WORTTRAINER_AUDIO_RUNTIME="$RUNNER_TEMP/wt-runtime" python3 audio-build/restore_runtime.py
+      - name: Generate and verify one shard
+        env:
+          JOB_JSON: ${{ toJSON(matrix) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export WORTTRAINER_AUDIO_RUNTIME="$RUNNER_TEMP/wt-runtime" JOB_DIR="$RUNNER_TEMP/wt-job"
+          export PYTHONPATH="$WORTTRAINER_AUDIO_RUNTIME/pyportable"
+          python3 audio-build/run_job.py
+      - name: Commit only validated result pack to isolated staging ref
+        env:
+          JOB_BUILD: ${{ matrix.build }}
+          JOB_PHASE: ${{ matrix.phase }}
+          JOB_NAME: ${{ matrix.name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$JOB_BUILD" =~ ^wt080-[a-z0-9-]{1,32}$ ]]
+          [[ "$JOB_PHASE" =~ ^(smoke|full)$ ]]
+          [[ "$JOB_NAME" =~ ^(de|ru)-(0[1-4]|smoke)$ ]]
+          result="$RUNNER_TEMP/wt-job/result"
+          test -f "$result/report.json"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/wt-result-index"
+          export GIT_AUTHOR_NAME='github-actions[bot]' GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          git -C "$result" --git-dir="$GITHUB_WORKSPACE/.git" --work-tree="$result" add --all -- .
+          tree=$(git write-tree)
+          commit=$(printf 'WortTrainer audio candidate %s %s\n' "$JOB_BUILD" "$JOB_NAME" | git commit-tree "$tree")
+          ref="refs/heads/audio-results/$JOB_BUILD/$JOB_PHASE/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/$JOB_NAME"
+          # No --force, no deployment, no production ref, no billed Actions artifacts/caches.
+          git push origin "$commit:$ref"
+          python3 - "$result/report.json" "$commit" "$ref" <<'PY'
+          import json,sys,os
+          report=json.load(open(sys.argv[1]))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write(f"Result `{sys.argv[2]}` at `{sys.argv[3]}`\n\n")
+              f.write(f"Technical completion: {report['technical_complete']}/{report['task_count']}; ASR-consistent {report['machine_screened']}; review-only {report['review_only']}\n")
+          if report['generator_exit'] != 0 or report['technical_complete'] != report['task_count']:
+              raise SystemExit('Partial durable result saved; unresolved technical errors require continuation')
+          PY
