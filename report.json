@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "job": "de-female-02",
+  "task_sha256": "c8f7df90189a65ddd86711f0fa1f1de2877ba50be82124f05ae88c1900fb2155",
+  "tasks": 700,
+  "screened": 280,
+  "review": 420,
+  "records_sha256": "f65e66d5ca19ab336c34a714197635931485b74e2b3e7c23bbd1f2a8c863abdc",
+  "packs": [
+    {
+      "file": "pack-000.bin",
+      "bytes": 3180993,
+      "sha256": "cf6a5dd9fcf2e08b7232230fe01e19894bfd52441195d4f22bb25b2d98aff35e"
+    }
+  ]
+}
