@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "voice": {
+    "id": "piper-thorsten-medium",
+    "engine": "Piper 1.9.2 (local inference)",
+    "runtime": "ONNX Runtime 1.32.0, telemetry disabled before process initialization",
+    "model": "de_DE-thorsten-medium.onnx",
+    "language": "de-DE",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/21413ff6fd1e18dd66ab111ba5f0b111d8a7f55c/de/de_DE/thorsten/medium",
+    "modelCard": "https://huggingface.co/rhasspy/piper-voices/blob/21413ff6fd1e18dd66ab111ba5f0b111d8a7f55c/de/de_DE/thorsten/medium/MODEL_CARD",
+    "modelSha256": "fd270eb3d1ebf91d763f8a0f949b1b1bebdfefaea18c3aaf8577dd34536e064f",
+    "configSha256": "e5bb7410dcbbcc0be6f4544f6bc66612b315ab5cb3099ec44bb46d860bc7cca9",
+    "dataset": "Thorsten-Voice, https://github.com/thorstenMueller/Thorsten-Voice",
+    "datasetLicense": "CC0 (model card); model repository declares MIT",
+    "engineSource": "https://github.com/OHF-Voice/piper1-gpl",
+    "encoding": "MP3 mono 22.05kHz 48kbit/s, direct synthesis of bare noun label; no canonical recordings cropped; entire utterance retained",
+    "pronunciationOverrides": [],
+    "note": "Technically decoded and waveform-checked, phonemizer checked for collisions. Not a recording by a native speaker, not individual human pronunciation approval. Model and runtime not shipped."
+  },
+  "cards": 282
+}
