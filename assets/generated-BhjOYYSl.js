@@ -1,0 +1,1 @@
+var e=new URL(`generated-Bga0sIZF.bin`,import.meta.url).href;export{e as t};
