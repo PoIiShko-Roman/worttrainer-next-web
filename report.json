@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "job": "de-male-01",
+  "task_sha256": "552772d9517fe7b88fc5fe9f6bdb0ed6fd31296d5bb48185b37f67ce1c4b5326",
+  "tasks": 700,
+  "screened": 424,
+  "review": 276,
+  "records_sha256": "5f4e32f0701849e42fb60fda5e893d9b6695d24c550b5c685959fd0e63c888e5",
+  "packs": [
+    {
+      "file": "pack-000.bin",
+      "bytes": 2368276,
+      "sha256": "97f10c7af89189570b52033a90a8b7ff001b0c896b826bd8bdff1dcc20f655dc"
+    }
+  ]
+}
