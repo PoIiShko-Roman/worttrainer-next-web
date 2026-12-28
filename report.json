@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "job": "de-female-smoke",
+  "task_sha256": "d2ddfc2feca66426db5c7874f1fde542ec332b056000465a907b0b399da20837",
+  "tasks": 8,
+  "screened": 1,
+  "review": 7,
+  "records_sha256": "50bc87bcc91f8bf5a66143febec4c1b8e6e69f189ff55a843be19a4726c80086",
+  "packs": [
+    {
+      "file": "pack-000.bin",
+      "bytes": 34102,
+      "sha256": "0333fcada14cfb94098b3f837de0084ed9dc8f4da908105d213d4fd466ff1ab0"
+    }
+  ]
+}
