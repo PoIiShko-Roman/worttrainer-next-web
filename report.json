@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "job": "ru-male-smoke",
+  "task_sha256": "4074b8e70cc3c964f00e12114512d1049ecc51af66cf053a37fcc1a3a1075c4d",
+  "tasks": 8,
+  "screened": 3,
+  "review": 5,
+  "records_sha256": "f2d786c9000f22fc7363d468987efe3b0f2f8580db9786d073e933bd097bce98",
+  "packs": [
+    {
+      "file": "pack-000.bin",
+      "bytes": 31115,
+      "sha256": "75f9caf1d923a3c8d10c59914f3eca5599d87ac83a8bb9853650634052943ba6"
+    }
+  ]
+}
