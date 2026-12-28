@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "job": "ru-female-03",
+  "task_sha256": "9ea50a3575c2cefee6bb09c26ce6726092e8b12dc5de7730346642e7910f9978",
+  "tasks": 700,
+  "screened": 554,
+  "review": 146,
+  "records_sha256": "5445aecc2f76a7ca2508cc6fd7268c8ea2b5d2f77907fd1a58aa9f9a035c76ad",
+  "packs": [
+    {
+      "file": "pack-000.bin",
+      "bytes": 3535921,
+      "sha256": "9123787f4b6d02d60db98c8e9c2d914df73f24b322a571c205a63c4e77bafc63"
+    }
+  ]
+}
