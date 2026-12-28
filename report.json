@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "job": "de-male-smoke",
+  "task_sha256": "c8511e2f274535d7dea6a5add1a61b9730161057756bde45cb8b4a603a741e5d",
+  "tasks": 8,
+  "screened": 4,
+  "review": 4,
+  "records_sha256": "d7a8380027bef32efa19b7f962a415dfdd83a0634d97c2e6e722f4cc7a063651",
+  "packs": [
+    {
+      "file": "pack-000.bin",
+      "bytes": 21288,
+      "sha256": "d894cef6ca2e84fc04c7bb1bace2bbe30566307f454e11c6509f104c188d065c"
+    }
+  ]
+}
