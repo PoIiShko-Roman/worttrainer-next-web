@@ -1,0 +1,212 @@
+[
+  {
+    "file": "runtime/piper/de/de_DE/kerstin/medium/MODEL_CARD",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/de/de_DE/kerstin/medium/MODEL_CARD",
+    "bytes": 388,
+    "sha256": "839e83403012b52b1507510f28da2e782654b25d618aa99cabae5ae1a5e1a3b3"
+  },
+  {
+    "file": "runtime/piper/de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx",
+    "bytes": 63221984,
+    "sha256": "c56d70475fb99248a20e60dafbcd107475e60d7e01deec18ba65201d288d015d"
+  },
+  {
+    "file": "runtime/piper/de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx.json",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx.json",
+    "bytes": 6390,
+    "sha256": "cf620f4fa16400f7e49d16b08fda3979d50f12d245870c0657e3b2e7ebf05081"
+  },
+  {
+    "file": "runtime/piper/de/de_DE/thorsten/medium/MODEL_CARD",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/de/de_DE/thorsten/medium/MODEL_CARD",
+    "bytes": 427,
+    "sha256": "c638118fb06eb07d59e60270097c250cf2de81a037320a8a6306fec652ad13b0"
+  },
+  {
+    "file": "runtime/piper/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx",
+    "bytes": 63221984,
+    "sha256": "fd270eb3d1ebf91d763f8a0f949b1b1bebdfefaea18c3aaf8577dd34536e064f"
+  },
+  {
+    "file": "runtime/piper/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx.json",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx.json",
+    "bytes": 6455,
+    "sha256": "e5bb7410dcbbcc0be6f4544f6bc66612b315ab5cb3099ec44bb46d860bc7cca9"
+  },
+  {
+    "file": "runtime/whisper/small-decoder.int8.onnx",
+    "source": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/small-decoder.int8.onnx",
+    "bytes": 262226114,
+    "sha256": "acad50b5c782696e91b55914cc5ab4f756f1532f76e22aa6fc615f39fb69a8ee"
+  },
+  {
+    "file": "runtime/whisper/small-encoder.int8.onnx",
+    "source": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/small-encoder.int8.onnx",
+    "bytes": 112442483,
+    "sha256": "4cbe7b22fa9026b843b60a68640c747de05bafb1a11b57edc0e66c232d9f33a9"
+  },
+  {
+    "file": "runtime/whisper/small-tokens.txt",
+    "source": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/small-tokens.txt",
+    "bytes": 816730,
+    "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+  },
+  {
+    "file": "runtime/wheels/piper_tts-1.9.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl",
+    "source": "https://files.pythonhosted.org/packages/3d/45/fc821cfc3d380a754f7056aebbaf89d3b836130466842d29870e347c8dd3/piper_tts-1.9.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl",
+    "bytes": 34809967,
+    "sha256": "d6a62533362dc536efba5a71723a53c12676466904bea0ffe0d9e731b2e212a5"
+  },
+  {
+    "file": "runtime/wheels/pathvalidate-3.3.1-py3-none-any.whl",
+    "source": "https://files.pythonhosted.org/packages/9a/70/875f4a23bfc4731703a5835487d0d2fb999031bd415e7d17c0ae615c18b7/pathvalidate-3.3.1-py3-none-any.whl",
+    "bytes": 24305,
+    "sha256": "5263baab691f8e1af96092fa5137ee17df5bdfbd6cff1fcac4d6ef4bc2e1735f"
+  },
+  {
+    "file": "runtime/torch-wheels/torch-2.8.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "source": "https://download-r2.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "bytes": 183914597,
+    "sha256": "cb9a8ba8137ab24e36bf1742cb79a1294bd374db570f09fc15a5e1318160db4e"
+  },
+  {
+    "file": "runtime/silero/v5_5_ru.pt",
+    "source": "https://models.silero.ai/models/tts/ru/v5_5_ru.pt",
+    "bytes": 145420684,
+    "sha256": "50081637b602126ee06cb3bc8a744d25651d2da149ee8864b9a379bfdd934437"
+  },
+  {
+    "file": "runtime/torch-wheels/filelock-3.18.0-py3-none-any.whl",
+    "source": "https://files.pythonhosted.org/packages/4d/36/2a115987e2d8c300a974597416d9de88f2444426de9571f4b59b2cca3acc/filelock-3.18.0-py3-none-any.whl",
+    "bytes": 16215,
+    "sha256": "c401f4f8377c4464e6db25fff06205fd89bdd83b65eb0488ed1b160f780e21de"
+  },
+  {
+    "file": "runtime/torch-wheels/networkx-3.5-py3-none-any.whl",
+    "source": "https://files.pythonhosted.org/packages/eb/8d/776adee7bbf76365fdd7f2552710282c79a4ead5d2a46408c9043a2b70ba/networkx-3.5-py3-none-any.whl",
+    "bytes": 2034406,
+    "sha256": "0030d386a9a06dee3565298b4a734b68589749a544acbb6c412dc9e2489ec6ec"
+  },
+  {
+    "file": "runtime/torch-wheels/jinja2-3.1.6-py3-none-any.whl",
+    "source": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+    "bytes": 134899,
+    "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+  },
+  {
+    "file": "runtime/torch-wheels/fsspec-2025.9.0-py3-none-any.whl",
+    "source": "https://files.pythonhosted.org/packages/47/71/70db47e4f6ce3e5c37a607355f80da8860a33226be640226ac52cb05ef2e/fsspec-2025.9.0-py3-none-any.whl",
+    "bytes": 199289,
+    "sha256": "530dc2a2af60a414a832059574df4a6e10cce927f6f4a78209390fe38955cfb7"
+  },
+  {
+    "file": "runtime/torch-wheels/MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "source": "https://files.pythonhosted.org/packages/f3/f0/89e7aadfb3749d0f52234a0c8c7867877876e0a20b60e2188e9850794c17/MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "bytes": 23118,
+    "sha256": "e17c96c14e19278594aa4841ec148115f9c7615a47382ecb6b82bd8fea3ab0c8"
+  },
+  {
+    "file": "runtime/torch-wheels/sympy-1.14.0-py3-none-any.whl",
+    "source": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+    "bytes": 6299353,
+    "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+  },
+  {
+    "file": "runtime/torch-wheels/mpmath-1.3.0-py3-none-any.whl",
+    "source": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+    "bytes": 536198,
+    "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"
+  },
+  {
+    "file": "runtime/torch-wheels/typing_extensions-4.15.0-py3-none-any.whl",
+    "source": "https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl",
+    "bytes": 44614,
+    "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548"
+  },
+  {
+    "file": "runtime/wheels/onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "source": "https://files.pythonhosted.org/packages/a3/81/55845186c20cba59f614991f4065dea148e48eeb9749893768c85ce64327/onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "bytes": 27780211,
+    "sha256": "99e1074c4b2197accd5073052a465361be17b89c093b8ffb6e6bd8f986c52df8"
+  },
+  {
+    "file": "runtime/wheels/sherpa_onnx-2.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "source": "https://files.pythonhosted.org/packages/43/73/eb35466015d61ef29a1e6f5c10fdc7ebf151108101e58e9082a5243d8f2c/sherpa_onnx-2.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "bytes": 5154874,
+    "sha256": "7b36dccf08068325026bd5424213c531620a2439b0e3486d8846e21a024d7210"
+  },
+  {
+    "file": "runtime/wheels/sherpa_onnx_core-2.0.4-py3-none-manylinux2014_x86_64.whl",
+    "source": "https://files.pythonhosted.org/packages/eb/49/72fc824414b42d3f0729f9b6ed7f43c1c506b085b0f927f6217ebcbe6c02/sherpa_onnx_core-2.0.4-py3-none-manylinux2014_x86_64.whl",
+    "bytes": 11797675,
+    "sha256": "085a997fd0d12f1b0dcc98c72dfeed8127be31d88399fb28122c524cb4585698"
+  },
+  {
+    "file": "runtime/wheels/flatbuffers-26.12.11-py3-none-any.whl",
+    "source": "https://files.pythonhosted.org/packages/e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0edbfe092a662d268724/flatbuffers-26.12.11-py3-none-any.whl",
+    "bytes": 30962,
+    "sha256": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3"
+  },
+  {
+    "file": "runtime/wheels/protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl",
+    "source": "https://files.pythonhosted.org/packages/75/4d/b7a3fe939b2401acba4492e7b19881c001cc3de7a2e500147cb7832b880c/protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl",
+    "bytes": 360691,
+    "sha256": "bd78ca54d30a0569dafd4230d20891906145c06a98343e83bf71b186fca81417"
+  },
+  {
+    "file": "runtime/wheels/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "source": "https://files.pythonhosted.org/packages/b6/23/2a1b231b8ff672b4c450dac27164a8b2ca7d9b7144f9c02d2396518352eb/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "bytes": 16606086,
+    "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28"
+  },
+  {
+    "file": "runtime/wheels/packaging-26.4-py3-none-any.whl",
+    "source": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+    "bytes": 140049,
+    "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+  },
+  {
+    "file": "runtime/piper/de/de_DE/kerstin/low/ALIASES",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/de/de_DE/kerstin/low/ALIASES",
+    "bytes": 15,
+    "sha256": "cc94d1800e0b3a43d063abc25ca9b1e60ebff81dc3ad24c9839879bad93c3ca1"
+  },
+  {
+    "file": "runtime/piper/de/de_DE/kerstin/low/MODEL_CARD",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/de/de_DE/kerstin/low/MODEL_CARD",
+    "bytes": 272,
+    "sha256": "7019006374a5fe5358186d5f3333e9f904385e7bdfbb68bc85dafce1a3cddae5"
+  },
+  {
+    "file": "runtime/piper/de/de_DE/kerstin/low/de_DE-kerstin-low.onnx",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/de/de_DE/kerstin/low/de_DE-kerstin-low.onnx",
+    "bytes": 63104526,
+    "sha256": "d352a7641892cebf2903859af94e9ba81a141110215fe3943bcda7f7da401b7a"
+  },
+  {
+    "file": "runtime/piper/de/de_DE/kerstin/low/de_DE-kerstin-low.onnx.json",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/de/de_DE/kerstin/low/de_DE-kerstin-low.onnx.json",
+    "bytes": 4158,
+    "sha256": "56e708556b7b9b7a53c4f8957e021421e69f11a600962bba554cffbe72cf2d47"
+  },
+  {
+    "file": "runtime/piper/de/de_DE/thorsten/high/MODEL_CARD",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/de/de_DE/thorsten/high/MODEL_CARD",
+    "bytes": 279,
+    "sha256": "a49334fc36286c9d67f007605969a33f416cc4e35eb770c9c7f716d44711fc3a"
+  },
+  {
+    "file": "runtime/piper/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx",
+    "bytes": 113895201,
+    "sha256": "9df1c43c61149ef9b39e618e2b861fbe41e1fcea9390b2dac62e8761573ea4f1"
+  },
+  {
+    "file": "runtime/piper/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx.json",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx.json",
+    "bytes": 4875,
+    "sha256": "6de734444e4c3f9e33b7ebe2746dbc19b71e85f613e79c65acf623200b99a76a"
+  }
+]

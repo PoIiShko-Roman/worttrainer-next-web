@@ -1,0 +1,78 @@
+name: WortTrainer alternative audio staging
+on:
+  push:
+    branches: ['audio-build-wt080-alt']
+    paths: ['audio-alt-build/run-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: worttrainer-audio-alt-staging
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.repository == 'PoIiShko-Roman/worttrainer-next-web' && github.ref == 'refs/heads/audio-build-wt080-alt'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: plan
+        run: echo "matrix=$(python3 audio-alt-build/plan.py)" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+      - name: Restore approved pinned build-only runtime
+        env:
+          LANG_CODE: ${{ matrix.lang }}
+        run: |
+          set -euo pipefail
+          python3 -c 'import sys; assert sys.version_info[:2] == (3,12), sys.version'
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          python3 audio-alt-build/restore_alt.py --lang "$LANG_CODE" --runtime "$RUNNER_TEMP/alt-runtime"
+      - name: Render exact tasks and pack review evidence
+        env:
+          LANG_CODE: ${{ matrix.lang }}
+          GENDER: ${{ matrix.gender }}
+          TASKFILE: ${{ matrix.taskfile }}
+          TASK_SHA: ${{ matrix.sha256 }}
+          JOB_NAME: ${{ matrix.name }}
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$RUNNER_TEMP/alt-runtime/torchportable:$RUNNER_TEMP/alt-runtime/pyportable" OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+          python3 audio-alt-build/render_alt.py --lang "$LANG_CODE" --gender "$GENDER" --tasks "$TASKFILE" --sha "$TASK_SHA" --runtime "$RUNNER_TEMP/alt-runtime" --out "$RUNNER_TEMP/alt-raw"
+          python3 audio-alt-build/pack_alt.py "$RUNNER_TEMP/alt-raw" "$RUNNER_TEMP/alt-result" "$TASKFILE" "$JOB_NAME"
+      - name: Commit only candidate results to a separate staging ref
+        env:
+          JOB_BUILD: ${{ matrix.build }}
+          JOB_PHASE: ${{ matrix.phase }}
+          JOB_NAME: ${{ matrix.name }}
+        run: |
+          set -euo pipefail
+          [[ "$JOB_BUILD" == wt080-alt-v1 ]]
+          [[ "$JOB_PHASE" =~ ^(smoke|full)$ ]]
+          [[ "$JOB_NAME" =~ ^(de|ru)-(male|female)-([0-9]{2}|smoke)$ ]]
+          result="$RUNNER_TEMP/alt-result"
+          test -f "$result/report.json"
+          cp audio-alt-build/SOURCE_NOTICE.md audio-alt-build/SILERO_LICENSE.txt audio-alt-build/PIPER_*_MODEL_CARD.txt "$result/"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/alt-result-index"
+          export GIT_AUTHOR_NAME='github-actions[bot]' GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          git -C "$result" --git-dir="$GITHUB_WORKSPACE/.git" --work-tree="$result" add --all -- .
+          tree=$(git write-tree)
+          commit=$(printf 'WortTrainer alt audio candidate %s %s\n' "$JOB_BUILD" "$JOB_NAME" | git commit-tree "$tree")
+          ref="refs/heads/audio-results/$JOB_BUILD/$JOB_PHASE/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/$JOB_NAME"
+          git push origin "$commit:$ref"

@@ -1,1 +1,0 @@
-var e=new Intl.DateTimeFormat(`sv-SE`,{timeZone:`Europe/Berlin`,year:`numeric`,month:`2-digit`,day:`2-digit`}),t=t=>e.format(new Date(t)),n=(e,t)=>new Date(((e=>Date.parse(e+`T00:00:00Z`)/864e5)(e)+t)*864e5).toISOString().slice(0,10),r=e=>e.first&&!e.revealed&&e.choices>=3;export{t as n,r,n as t};
