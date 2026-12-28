@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "job": "ru-male-03",
+  "task_sha256": "714babde8d1b09096f04b334e246e057a54f1e8a84cb8a9f5340ef1f43a30818",
+  "tasks": 399,
+  "screened": 308,
+  "review": 91,
+  "records_sha256": "85f4dda8cf6abf9436504b57c6919ad16e6baf9b0598a7a9f556255e32a3f6c6",
+  "packs": [
+    {
+      "file": "pack-000.bin",
+      "bytes": 3013751,
+      "sha256": "3560663b86f2484217b58ce731734a46bc2299b0b326fc8ab11f0191cc51e2d7"
+    }
+  ]
+}
