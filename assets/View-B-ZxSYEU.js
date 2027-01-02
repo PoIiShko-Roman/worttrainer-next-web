@@ -1,0 +1,1 @@
+import{t}from"./PairView-BaTBp9Qe.js";import{n}from"./MotivationPanel-BmG0LfDQ.js";var e=n();function r(){return e.jsx(t,{id:`weather`})}export{r as default};
